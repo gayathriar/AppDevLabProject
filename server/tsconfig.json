@@ -2,9 +2,9 @@
     "compilerOptions": {
         "target": "esnext",
         "module": "nodenext",
+        "moduleResolution": "nodenext",
         "outDir":"./build",
         "rootDir": "./src",
-        "esModuleInterop": true,
         "emitDecoratorMetadata": true,
         "experimentalDecorators": true,
         "strictPropertyInitialization": false
