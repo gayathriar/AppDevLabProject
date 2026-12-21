@@ -1,16 +1,21 @@
+import {config} from "dotenv";
+config({ path: `./environments/.env.${process.env.NODE_ENV || "staging"}` });
 import {DataSource} from "typeorm";
-import { User } from "../entities/Users"
+import { User } from "../entities/Users";
+import {Category} from "../entities/Category";
+import {FoodListing} from "../entities/FoodListing";
+import {Claim} from "../entities/Claim"
 
 export const AppDataSource = new DataSource({
     type: "postgres",
-    host: "localhost",
-    port: 5432,
-    username: "postgres",
-    password: "root",
-    database: "annasethu",
+    host: process.env.POSTGRES_HOSTNAME,
+    port: parseInt(process.env.POSTGRES_PORT || '5432', 10),
+    username: process.env.POSTGRES_USERNAME,
+    password: process.env.POSTGRES_PASSWORD,
+    database: process.env.POSTGRES_DATABASE,
     synchronize: true,
     logging: true,
-    entities: [User],
+    entities: [User, Category, FoodListing, Claim],
     subscribers: [],
     migrations: [],
-})
+});

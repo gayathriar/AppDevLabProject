@@ -1,16 +1,8 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from "typeorm";
-
-export enum UserRole{
-    ADMIN = "ADMIN",
-    DONOR = "DONOR",
-    RECIPIENT = "RECIPIENT"
-}
-
-export enum VerificationStatus{
-    PENDING = "PENDING",
-    APPROVED = "APPROVED",
-    REJECTED = "REJECTED"
-}
+import { Entity, PrimaryGeneratedColumn, Column, 
+    CreateDateColumn, UpdateDateColumn, OneToMany } from "typeorm";
+import {FoodListing} from "./FoodListing";
+import {Claim} from "./Claim";
+import {UserRole, VerificationStatus } from "../utils/Enums";
 
 @Entity({name: "users", synchronize: true})
 export class User {
@@ -49,6 +41,13 @@ export class User {
     })
     verification_status: VerificationStatus
 
+    @OneToMany(() => FoodListing, (listing) => listing.donor)
+    listings:FoodListing[]
+
+    @OneToMany(()=> Claim, (claim) => claim.recipient)
+    claims:Claim[]
+
+  
     @CreateDateColumn({type: "timestamptz"})
     create_date: Date
 
