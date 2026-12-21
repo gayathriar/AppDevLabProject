@@ -1,45 +1,58 @@
 import {Entity, PrimaryGeneratedColumn, Column, Check, CreateDateColumn, 
-    UpdateDateColumn, ManyToOne, JoinColumn} from "typeorm";
+    UpdateDateColumn, ManyToOne, JoinColumn, Index, OneToOne} from "typeorm";
 
-import {User} from "./Users"
+import {User} from "./Users";
+import {FoodListing} from "./FoodListing";
+import {Review} from "./Review"
+import {ClaimStatus} from "../utils/Enums";
 
-export enum ClaimStatus { "CONFIRMED", "COMPLETED", "CANCELLED"}
+
 
 @Entity( {name: "claim", synchronize: true} )
+@Index(["recipient_id", "status"])
 @Check(`"servings" > 0`)
 
 export class Claim{
 
-@PrimaryGeneratedColumn()
-id: number;
+    @PrimaryGeneratedColumn()
+    id: number;
 
-@Column("int")
-servings : number;
+    @Column("int")
+    servings : number;
 
-@Column({
-    type: "enum",
-    enum: ClaimStatus,
-    default: ClaimStatus.CONFIRMED
-})
-status: ClaimStatus;
+    @Column({
+        type: "enum",
+        enum: ClaimStatus,
+        default: ClaimStatus.CONFIRMED
+    })
+    status: ClaimStatus;
 
-@Column("varchar", {length: 6, select:false})
-pickupcode: string;
+    @Column("varchar", {length: 6, select:false})
+    pickupcode: string;
 
-@Column("timestamptz")
-completed_at: Date;
+    @Column("timestamptz")
+    completed_at: Date;
 
-@CreateDateColumn()
-created_at: Date;
+    @CreateDateColumn()
+    created_at: Date;
 
-@UpdateDateColumn()
-updated_at: Date;
+    @UpdateDateColumn()
+    updated_at: Date;
 
-@Column("int")
-recipient_id: number
-@ManyToOne(()=> User, (user)=> user.claims )
-@JoinColumn({name: "recipient_id"})
-recipient:User
+    @Index()
+    @Column("int")
+    listing_id: number
+    @ManyToOne(() => FoodListing, (listing)=>listing.claims, {onDelete: "CASCADE"})
+    @JoinColumn({name: "listing_id"})
+    listing: FoodListing
 
+    @Column("int")
+    recipient_id: number
+    @ManyToOne(()=> User, (user)=> user.claims, {onDelete: "CASCADE"} )
+    @JoinColumn({name: "recipient_id"})
+    recipient:User
+
+    @OneToOne(()=> Review, (review) => review.claim)
+        review: Review
 
 }

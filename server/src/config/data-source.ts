@@ -5,6 +5,7 @@ import { User } from "../entities/Users";
 import {Category} from "../entities/Category";
 import {FoodListing} from "../entities/FoodListing";
 import {Claim} from "../entities/Claim"
+import {Review} from "../entities/Review"
 
 export const AppDataSource = new DataSource({
     type: "postgres",
@@ -15,7 +16,7 @@ export const AppDataSource = new DataSource({
     database: process.env.POSTGRES_DATABASE,
     synchronize: true,
     logging: true,
-    entities: [User, Category, FoodListing, Claim],
+    entities: [User, Category, FoodListing, Claim, Review],
     subscribers: [],
     migrations: [],
 });

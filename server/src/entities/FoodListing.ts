@@ -1,12 +1,14 @@
 import {Entity, PrimaryGeneratedColumn, Column, Check, 
     UpdateDateColumn, CreateDateColumn,
-    ManyToOne, JoinColumn } from "typeorm";
+    ManyToOne, JoinColumn, OneToMany, Index } from "typeorm";
 import {User} from "./Users";
 import { Category } from "./Category";
+import {Claim} from "./Claim"
 import {ListingStatus} from "../utils/Enums";
 
 
 @Entity({name: "food_listing", synchronize: true})
+@Index(["status", "expiry_date"])
 
 @Check(`"total_servings" > 0`)
 @Check(`"available_servings" > 0 and  "available_servings" <= "total_servings"`)
@@ -22,15 +24,17 @@ export class FoodListing{
     @Column("text")
     description: string;
 
+    @Index()
     @Column("int")
     donor_id: number
-    @ManyToOne(()=> User, (users) => users.listings)
+    @ManyToOne(()=> User, (users) => users.listings, {onDelete: "CASCADE"})
     @JoinColumn({name: "donor_id"})
     donor: User;
 
+    @Index()
     @Column("int")
     category_id: number
-    @ManyToOne(() => Category, (category) => category.listings)
+    @ManyToOne(() => Category, (category) => category.listings, {onDelete: "CASCADE"})
     @JoinColumn({name: "category_id"})
     category: Category;
 
@@ -56,5 +60,7 @@ export class FoodListing{
     @UpdateDateColumn()
     update_date: Date;
    
+    @OneToMany(() => Claim, (claim) => claim.listing)
+    claims: Claim[]
 };
 

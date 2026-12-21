@@ -3,7 +3,9 @@ import { FoodListing } from "./FoodListing";
 
 
 @Entity({name: "category", synchronize: true})
-export class Category {
+
+export class Category{
+
     @PrimaryGeneratedColumn()
     id: number;
 
