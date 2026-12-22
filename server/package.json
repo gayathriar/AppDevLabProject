@@ -8,6 +8,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "cross-env NODE_ENV=staging nodemon --exec tsx src/server.ts",
+    "seed": "cross-env NODE_ENV=staging nodemon --exec tsx src/seed/seed.ts",
     "build": "tsc",
     "start": "node dist/server.ts"
   },

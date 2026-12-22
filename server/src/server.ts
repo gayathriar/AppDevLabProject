@@ -1,19 +1,23 @@
-import {config} from "dotenv";
+import "reflect-metadata";
+
+
+import { env } from "./config/env";
+
 import app from "./app";
-import {AppDataSource} from "./config/data-source";
+import { DatabaseConnection } from "./config/DatabaseConnection"
 
+const startServer = async (): Promise<void> => {
+    try {
+        // Initialize database before accepting incoming HTTP requests
+        await DatabaseConnection.getInstance().init();
 
-// Environment Configuration
+        app.listen(env.port, () => {
+            console.log(`Server is running on port ${env.port}`);
+        });
+    } catch (error) {
+        console.error("Failed to start server:", error);
+        process.exit(1);
+    }
+};
 
-config({path: `./environments/.env.${process.env.NODE_ENV}`});
-
-
-AppDataSource.initialize().then(async () => {
-    console.log("DB Connection successful");
-    const query = await AppDataSource.query("select now()");
-    console.log(query);
-    app.listen(8080, () => {
-    console.log("Server is running in port 8080")
-    })
-})
-.catch((error) => console.log("Error in DB Connection", error));
+startServer();
