@@ -8,7 +8,7 @@ import { DatabaseConnection } from "./config/DatabaseConnection"
 
 const startServer = async (): Promise<void> => {
     try {
-        // Initialize database before accepting incoming HTTP requests
+        // Initialize database 
         await DatabaseConnection.getInstance().init();
 
         app.listen(env.port, () => {

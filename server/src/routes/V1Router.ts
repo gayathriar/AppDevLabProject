@@ -1,4 +1,7 @@
 import { Router } from "express";
+import AuthRoutes from "./V1/auth.routes";
+import {authenticate, authorize} from "../middlewares/auth.middleware"
+import {UserRole} from "../utils/Enums"
 
 //routers
 
@@ -6,7 +9,7 @@ import { Router } from "express";
 class V1Router {
     private _router = Router();
 
-    // private _userRouter = UserRouter;
+    private _AuthRoutes = AuthRoutes;
 
 
     get router() {
@@ -18,7 +21,11 @@ class V1Router {
     }
 
     private _configure() {
-        // this._router.use("/user", this._userRouter);
+        this._router.use("/auth", this._AuthRoutes);
+
+        this._router.get("/test/admin-only", authenticate, authorize(UserRole.ADMIN), (req,res) =>{
+            res.json({ok: true, user: req.user});
+        })
 
     }
 }
