@@ -70,7 +70,7 @@ class AuthService{
             phone: input.phone,
             address: input.address,
             password: await bcrypt.hash(password, 10),
-            verification_status: VerificationStatus.PENDING;
+            verification_status: VerificationStatus.PENDING
          });
         await this.userRepo.save(user);
 

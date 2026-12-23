@@ -14,7 +14,7 @@ export const AppDataSource = new DataSource({
     password: env.db.password,
     database: env.db.name,
     synchronize: true,
-    logging: true,
+    logging: false,
     entities: [User, Category, FoodListing, Claim, Review],
     subscribers: [],
     migrations: [],

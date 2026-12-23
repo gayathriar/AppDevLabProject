@@ -23,10 +23,6 @@ class V1Router {
     private _configure() {
         this._router.use("/auth", this._AuthRoutes);
 
-        this._router.get("/test/admin-only", authenticate, authorize(UserRole.ADMIN), (req,res) =>{
-            res.json({ok: true, user: req.user});
-        })
-
     }
 }
 
