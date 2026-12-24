@@ -1,7 +1,9 @@
 import { Router } from "express";
 import AuthRoutes from "./V1/auth.routes";
-import {authenticate, authorize} from "../middlewares/auth.middleware"
-import {UserRole} from "../utils/Enums"
+import CategoryRoutes from "./V1/category.routes";
+import AdminRoutes from "./V1/admin.routes";
+
+
 
 //routers
 
@@ -10,6 +12,8 @@ class V1Router {
     private _router = Router();
 
     private _AuthRoutes = AuthRoutes;
+    private _CategoryRoutes = CategoryRoutes;
+    private _AdminRoutes = AdminRoutes;
 
 
     get router() {
@@ -22,6 +26,8 @@ class V1Router {
 
     private _configure() {
         this._router.use("/auth", this._AuthRoutes);
+        this._router.use("/categories", this._CategoryRoutes);
+        this._router.use("/admin", this._AdminRoutes);
 
     }
 }
