@@ -51,6 +51,12 @@ export class FoodListing{
     @Column("timestamptz")
     expiry_date: Date;
 
+    @Column("varchar", {length: 255 })
+    pickup_address: string;
+
+    @Column({ type: "varchar", length: 255, nullable: true })
+    image_url: string | null;
+
     @Column({type: "enum", enum: ListingStatus, default: ListingStatus.AVAILABLE})
     status : ListingStatus;
 

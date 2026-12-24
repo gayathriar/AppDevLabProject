@@ -10,9 +10,14 @@ export enum VerificationStatus{
     REJECTED = "REJECTED"
 };
 
-export enum ListingStatus{ "AVAILABLE",
-    "FULLY CLAIMED",
-    "CANCELLED"
+export enum ListingStatus{ 
+    AVAILABLE = "AVAILABLE", 
+    FULLY_CLAIMED = "FULLY CLAIMED",
+    CANCELLED = "CANCELLED" 
 };
 
-export enum ClaimStatus { "CONFIRMED", "COMPLETED", "CANCELLED"};
+export enum ClaimStatus { 
+    CONFIRMED = "CONFIRMED", 
+    COMPLETED = "COMPLETED", 
+    CANCELLED = "CANCELLED"
+};

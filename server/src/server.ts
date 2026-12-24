@@ -11,7 +11,7 @@ const startServer = async (): Promise<void> => {
         // Initialize database 
         await DatabaseConnection.getInstance().init();
 
- 
+        // Start listening on the port
 
         app.listen(env.port, () => {
             console.log(`Server is running on port ${env.port}`);

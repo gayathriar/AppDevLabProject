@@ -1,7 +1,9 @@
 import express, { Application, Request, Response } from "express";
 import cors from "cors";
-import { ErrorResponse } from "./errors/ErrorResponse";
+//import { errorResponse, notFound } from "./errors/ErrorResponse";
 import V1Router from "./routes/V1Router";
+import { UPLOAD_DIR } from "../src/middlewares/upload.middleware";
+import { errorResponse, notFound } from "../src/middlewares/error.middleware";
 
 class App {
     public app: Application;
@@ -23,13 +25,13 @@ class App {
             console.log(req.body);
             res.send("ok");
         });
-
+        this.app.use("/uploads", express.static(UPLOAD_DIR));
         this.app.use("/api/v1", V1Router);
     }
 
     private initializeErrorHandling(): void {
-        // Triggered last after the middleware and routers
-        this.app.use(ErrorResponse.defaultMethod);
+        this.app.use(notFound);
+        this.app.use(errorResponse);
     }
 }
 
