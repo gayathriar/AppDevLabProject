@@ -17,9 +17,13 @@ class ListingRoutes{
 
     private _configure(){
         this._router.use(authenticate);
-        //this._router.post("/", authorize(UserRole.DONOR), requireVerified, uploadListingImage, listingcontroller.create);
-        this._router.post("/", authorize(UserRole.DONOR), requireVerified,  
-        uploadListingImage, listingcontroller.create);
+        
+        this._router.get("/", listingcontroller.search);
+        this._router.post("/", authorize(UserRole.DONOR), requireVerified, uploadListingImage, listingcontroller.create);
+        this._router.patch("/:id", authorize(UserRole.DONOR), requireVerified, uploadListingImage, listingcontroller.update);
+        this.router.get("/mine", authorize(UserRole.DONOR), listingcontroller.mine);
+        this.router.get("/:id", listingcontroller.getById);
+        this.router.patch("/:id/cancel", authorize(UserRole.DONOR), listingcontroller.cancel);
     }
 }
 
