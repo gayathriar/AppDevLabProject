@@ -28,9 +28,9 @@ export class Claim{
     status: ClaimStatus;
 
     @Column("varchar", {length: 6, select:false})
-    pickupcode: string;
+    pickup_code: string;
 
-    @Column("timestamptz")
+    @Column("timestamptz", {nullable: true})
     completed_at: Date;
 
     @CreateDateColumn()

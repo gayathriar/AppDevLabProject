@@ -11,7 +11,7 @@ import {ListingStatus} from "../utils/Enums";
 @Index(["status", "expiry_date"])
 
 @Check(`"total_servings" > 0`)
-@Check(`"available_servings" > 0 and  "available_servings" <= "total_servings"`)
+@Check(`"available_servings" >= 0 and  "available_servings" <= "total_servings"`)
 @Check(`"expiry_date" > "available_from"`)
 
 export class FoodListing{

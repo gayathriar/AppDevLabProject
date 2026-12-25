@@ -25,7 +25,11 @@ class ListingController{
 
     search = async (req: Request, res: Response) => {
         res.json(await listingservice.search(req.query as Record<string, unknown>, req.user!));
-}
+    }
+
+    claims = async (req: Request, res: Response) => {
+        res.json(await listingservice.listClaimsForListing(req.user!.id, parseId(req.params.id)));
+    }
     
 }
 

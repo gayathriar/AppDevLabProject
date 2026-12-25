@@ -3,6 +3,7 @@ import AuthRoutes from "./V1/auth.routes";
 import CategoryRoutes from "./V1/category.routes";
 import AdminRoutes from "./V1/admin.routes";
 import ListingRoutes from "./V1/listing.routes";
+import ClaimRoutes from "./V1/claim.routes";
 
 
 //routers
@@ -15,6 +16,7 @@ class V1Router {
     private _CategoryRoutes = CategoryRoutes;
     private _AdminRoutes = AdminRoutes;
     private _ListingRoutes = ListingRoutes;
+    private _ClaimRoutes = ClaimRoutes;
 
     get router() {
         return this._router;
@@ -29,6 +31,7 @@ class V1Router {
         this._router.use("/categories", this._CategoryRoutes);
         this._router.use("/admin", this._AdminRoutes);
         this._router.use("/listings", this._ListingRoutes);
+        this._router.use("/claims", this._ClaimRoutes);
     }
 }
 

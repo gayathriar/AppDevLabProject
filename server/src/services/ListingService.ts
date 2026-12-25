@@ -23,6 +23,7 @@ export function validateWindow(start: Date, end: Date, requireFuture: boolean): 
 
 class ListingService{
     private listingRepo = AppDataSource.getRepository(FoodListing);
+    private claimRepo = AppDataSource.getRepository(Claim);
     
 
     async create(donorId: number, body: Record<string, unknown>, file?: Express.Multer.File){
@@ -209,7 +210,16 @@ class ListingService{
 
         const [data, total] = await qb.skip((page - 1) * limit).take(limit).getManyAndCount();
         return { data, page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) };
-        }
+    }
+
+    async  listClaimsForListing(donorId: number, listingId: number) {
+        await this.getOwnedListing(donorId, listingId);
+        return this.claimRepo.find({
+            where: { listing_id : listingId },
+            relations: { recipient: true, review: true },
+            order: { created_at: "DESC" },
+        });
+    }
 
 
 }
