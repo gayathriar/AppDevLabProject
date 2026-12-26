@@ -99,13 +99,18 @@ class ClaimService{
             throw new ErrorHandler(403, "This claim is not on one of your listings");
         if (claim.status !== ClaimStatus.CONFIRMED) 
             throw new ErrorHandler(400, "Only active claims can be completed");
-        console.log(claim.pickup_code, pickupCode );
         if (claim.pickup_code !== pickupCode) 
             throw new ErrorHandler(400, "Incorrect pickup code");
 
-        claim.status = ClaimStatus.COMPLETED;
-        claim.completed_at = new Date();
-        return this.claimRepo.save(claim);
+        //claim.status = ClaimStatus.COMPLETED;
+        const completed_at = new Date();
+        const result = await this.claimRepo.update(
+            {id: claimId, status: ClaimStatus.CONFIRMED},
+            {status: ClaimStatus.COMPLETED, completed_at}
+        );
+        if (!result.affected)
+            throw new ErrorHandler(400, "Ony active claims can be completed");
+        return { id: claimId, status: ClaimStatus.COMPLETED, completed_at};
     }
 
     async  cancel(recipientId: number, claimId: number) {
@@ -117,8 +122,15 @@ class ClaimService{
         if (claim.status !== ClaimStatus.CONFIRMED) 
             throw new ErrorHandler(400, "Only active claims can be cancelled");
 
-        claim.status = ClaimStatus.CANCELLED;
-        await manager.save(claim);
+        // claim.status = ClaimStatus.CANCELLED;
+        // await manager.save(claim);
+
+        const result = await manager.update(
+            Claim, {id: claimId, status: ClaimStatus.CONFIRMED},
+                    {status: ClaimStatus.CANCELLED}
+        );
+        if (!result.affected)
+            throw new ErrorHandler(400, "Only active claims can be cancelled")
 
         await manager
             .createQueryBuilder()
@@ -137,7 +149,7 @@ class ClaimService{
             .andWhere("status = :full", { full: ListingStatus.FULLY_CLAIMED })
             .execute();
 
-        return claim;
+        return { id: claimId, status: ClaimStatus.CANCELLED};
         });
     }
 }

@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, Check, CreateDateColumn, OneToOne, JoinColumn } from "typeorm";
 
-import {Claim} from "./Claim";
+import { Claim } from "./Claim";
 
 @Entity( {name: "review", synchronize: true} )
 @Check(`"rating" >= 1 and "rating" <= 5`)
@@ -14,7 +14,7 @@ export class Review{
     rating: number;
 
     @Column("text", {nullable:true})
-    comment: string;
+    comment: string | null;
 
     @CreateDateColumn()
     created_at: Date;

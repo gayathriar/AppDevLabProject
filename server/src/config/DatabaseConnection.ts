@@ -13,6 +13,7 @@ export class DatabaseConnection {
             console.log("Postgres Connected...");
         } catch (error) {
             console.log("Postgres Error-", error);
+            throw error;
         }
     }
 

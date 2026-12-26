@@ -61,3 +61,12 @@ export function requireDate(value: unknown, field: string): Date {
   if (Number.isNaN(date.getTime())) throw new ErrorHandler(400, `${field} must be a valid date`);
   return date;
 }
+
+export function optionalString(value: unknown, field: string, max = 255): string | null | undefined {
+  if (value === undefined) return undefined;
+  if (value === null || (typeof value === "string" && value.trim() === "")) return null;
+  if (typeof value !== "string") throw new ErrorHandler(400, `${field} must be text`);
+  const trimmed = value.trim();
+  if (trimmed.length > max) throw new ErrorHandler(400, `${field} must be at most ${max} characters`);
+  return trimmed;
+}
