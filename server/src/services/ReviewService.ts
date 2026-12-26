@@ -51,8 +51,11 @@ class ReviewService{
             .orderBy("review.created_at", "DESC")
             .getMany();
 
-        const summary = await this.getDonorRating(donorId);
-        return { ...summary, reviews };
+        // const summary = await this.getDonorRating(donorId);
+        // return { ...summary, reviews };
+
+        const { average, count } = await this.getDonorRating(donorId);
+        return { averageRating: count? average : null, count, reviews };
     }
 
 

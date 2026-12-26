@@ -29,7 +29,7 @@ export function requireEnum<T extends string>(value: unknown, field: string, all
 */
 export function requireString(value: unknown, field: string, opts: { min?: number; max?: number } = {}): string {
   const { min = 1, max = 255 } = opts;
-  console.log("reqString function : value = ", value);
+
   if (typeof value !== "string" || value.trim().length === 0) {
     throw new ErrorHandler(400, `${field} is required`);
   }

@@ -1,0 +1,4 @@
+body { background: #f6f8f5; }
+.listing-img { height: 180px; width: 100%; object-fit: cover; }
+.no-img { height: 180px; display: flex; align-items: center; justify-content: center; background: #e3efe0; color: #5b7a55; }
+.pickup-code { font-family: monospace; font-size: 1.6rem; font-weight: 600; letter-spacing: 0.15em; }

@@ -79,6 +79,7 @@ class ClaimService{
                 .innerJoinAndSelect("claim.listing", "listing")
                 .leftJoin("listing.donor", "donor")
                 .addSelect(["donor.id","donor.org_name","donor.phone"])
+                .leftJoinAndSelect("claim.review", "review")
                 .where("claim.recipient_id = :recipientId", {recipientId})
                 .orderBy("claim.id", "DESC")
                 .getMany();

@@ -60,7 +60,7 @@ async function seed(): Promise<void>{
         DEMO_PASSWORD
     )
 
-    await createUserIfMissing({name: "GuruRayar Caterers", email: "Guru@annasethu.test", role: UserRole.DONOR,org_name: "AnnaLakshmi",
+    await createUserIfMissing({name: "GuruRayar Caterers", email: "guru@annasethu.test", role: UserRole.DONOR,org_name: "AnnaLakshmi",
         phone: "4433224455", address: "10 Koil Street, Triplicane, Chennai", verification_status: VerificationStatus.PENDING
         },
         DEMO_PASSWORD
